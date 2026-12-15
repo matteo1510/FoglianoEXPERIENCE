@@ -1,5 +1,5 @@
 const T=[
-{id:'borgo',t:'Il Borgo',x:'Storia e architettura. Testo segnaposto: inserire qui contenuti verificati dalle fonti istituzionali.',q:'Segnaposto: a quale ambito è dedicata questa tappa?',o:['Storia e architettura','Astronomia','Informatica'],c:0,e:'Questa tappa riguarda la storia e l’architettura del Borgo.'},
+{id:'borgo',t:'Il Borgo',x:'Storia e architettura. Testo segnaposto: SEI UN COGLIONE.',q:'Segnaposto: a quale ambito è dedicata questa tappa?',o:['Storia e architettura','Astronomia','Informatica'],c:0,e:'Questa tappa riguarda la storia e l’architettura del Borgo.'},
 {id:'lago',t:'Il Lago',x:'Ecosistema e zone umide. Testo segnaposto da verificare.',q:'Segnaposto: che tipo di ambiente è un lago costiero?',o:['Un deserto','Una zona umida','Un ghiacciaio'],c:1,e:'Laghi costieri e paludi sono zone umide.'},
 {id:'biodiversita',t:'La biodiversità',x:'Flora e fauna. Testo segnaposto: non inserire specie non verificate.',q:'Segnaposto: perché proteggere gli habitat?',o:['Per conservare la biodiversità','Per niente','Solo per estetica'],c:0,e:'Gli habitat ospitano le specie che li abitano.'}];
 const K='fogliano-mission';let S=JSON.parse(localStorage.getItem(K)||'{"d":{}}');
