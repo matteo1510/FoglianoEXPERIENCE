@@ -1,0 +1,10 @@
+const R=[60,115,170,225,260,290,315,335,350,365],C=[75,100,125,150,165,180,190,200,208,215],INV=280;
+let cum=-INV;const U=R.map((r,i)=>r-C[i]),K=U.map(u=>cum+=u);
+const W=720,H=340,L=50,B=300,T=20,min=-300,max=400,y=v=>B-(v-min)/(max-min)*(B-T),bw=(W-L-10)/10;
+let s=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:760px" font-family="Inter,sans-serif" font-size="11">`;
+[-300,-200,-100,0,100,200,300,400].forEach(v=>s+=`<line x1="${L}" x2="${W-10}" y1="${y(v)}" y2="${y(v)}" stroke="${v?'#E9E2D2':'#243B53'}"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`);
+R.forEach((r,i)=>{const x=L+i*bw+4;s+=`<rect x="${x}" y="${y(r)}" width="${bw/2-5}" height="${y(0)-y(r)}" fill="#91A88C"/><rect x="${x+bw/2-3}" y="${y(C[i])}" width="${bw/2-5}" height="${y(0)-y(C[i])}" fill="#243B53"/><text x="${x+bw/2-3}" y="${H-8}" text-anchor="middle">Anno ${i+1}</text>`});
+s+=`<polyline fill="none" stroke="#183D32" stroke-width="3" points="${K.map((k,i)=>`${L+i*bw+bw/2},${y(k)}`).join(' ')}"/>`;
+s+=`<g transform="translate(${L+8},8)"><rect width="10" height="10" fill="#91A88C"/><text x="14" y="9">Ricavi</text><rect x="60" width="10" height="10" fill="#243B53"/><text x="74" y="9">Costi</text><line x1="120" x2="140" y1="5" y2="5" stroke="#183D32" stroke-width="3"/><text x="146" y="9">Risultato cumulato (migliaia di euro)</text></g></svg>`;
+document.getElementById('chart').innerHTML=s;
+document.getElementById('tab').innerHTML='<tr><th>Anno</th><th class="n">Ricavi</th><th class="n">Costi</th><th class="n">Utile</th><th class="n">Cumulato</th></tr>'+R.map((r,i)=>`<tr><td>${i+1}</td><td class="n">${r}</td><td class="n">${C[i]}</td><td class="n">${U[i]}</td><td class="n">${K[i]}</td></tr>`).join('')+'<tr><td colspan="5">Valori in migliaia di euro.</td></tr>';
